@@ -124,6 +124,58 @@ input[type=range]{width:100%;accent-color:#e87fae;margin:0;height:18px}
 .memo .body{overflow:hidden}
 textarea,input[type=text],input[type=password]{font:14px/1.6 Galmuri11,sans-serif;color:var(--ink)}
 #memo{width:100%;height:calc(100% - 30px);min-height:110px;resize:none;border:0;background:transparent;outline:none}
+/* admin */
+.amenu{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.amenu button{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;text-align:left;border:2px solid var(--edge);border-radius:4px;background:var(--soft);color:var(--ink);font:14px Galmuri11,sans-serif;padding:8px 10px;cursor:pointer;min-height:52px}
+.amenu button:hover,.amenu button:focus-visible{background:var(--pink);color:#5b2340;outline:none}
+.amenu .ic{display:grid;place-items:center;width:30px;height:30px;border:2px solid var(--edge);border-radius:4px;background:var(--win);font-size:14px}
+.amenu small{display:block;font-size:12px;color:var(--muted)}
+.amenu button:hover small{color:#7a3d5c}
+.amenu .go{color:var(--muted)}
+.ahead{display:flex;align-items:center;gap:8px;margin:0 0 6px;padding-bottom:8px;border-bottom:2px solid var(--soft)}
+.ahead h3{margin:0;font:17px Galmuri14,sans-serif;font-weight:400}
+.afoot{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;align-items:center}
+.afoot a{color:var(--ink);font-size:13px}
+.adm label{display:block;font-size:13px;margin:10px 0 4px;color:var(--muted)}
+.adm input[type=text],.adm textarea{width:100%;font-size:16px;padding:6px 8px;border:2px solid var(--edge);border-radius:4px;background:var(--soft)}
+.adm textarea{resize:vertical;min-height:80px}
+.adm .week{display:grid;grid-template-columns:28px minmax(0,1fr);gap:6px;align-items:center;margin-top:8px}
+.srow{border:2px solid var(--soft);border-radius:4px;padding:8px;margin-top:8px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:6px;align-items:end}
+.srow .full{grid-column:1/-1}
+.srow label{margin:0 0 2px}
+.ok{font-size:13px;color:#2f8f66}
+.ok.bad{color:#d0457f}
+.acal .c{cursor:pointer;min-height:58px}
+.acal .c:hover{border-color:var(--pink)}
+.acal .c.sel{border-color:#e87fae;box-shadow:inset 0 0 0 2px #e87fae}
+.dayed{margin-top:10px;border:2px solid var(--edge);border-radius:4px;padding:10px;background:var(--soft)}
+.dayed h4{margin:0 0 8px;font:15px Galmuri14,sans-serif;font-weight:400}
+.dayed .bgsw{margin-bottom:10px}
+.evrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:center;margin-bottom:8px;padding-bottom:8px;border-bottom:2px dashed var(--win)}
+.evrow input[type=text]{grid-column:1/-1}
+.sw{display:flex;gap:4px;flex-wrap:wrap}
+.sw label{margin:0;cursor:pointer}
+.sw input{position:absolute;opacity:0;pointer-events:none}
+.sw span{display:block;width:26px;height:26px;border-radius:4px;border:2px solid var(--edge)}
+.sw .none{background:repeating-linear-gradient(45deg,var(--win) 0 4px,var(--soft) 4px 8px)}
+.sw input:checked+span{box-shadow:0 0 0 2px var(--win),0 0 0 4px #e87fae}
+.sw input:focus-visible+span{outline:3px solid #e87fae;outline-offset:2px}
+.ahint{font-size:12px;color:var(--muted);margin:8px 0 0}
+/* start menu footer + login dialog */
+.sm-f{display:flex;justify-content:flex-end;gap:8px;padding:6px 10px;background:linear-gradient(var(--chrome),color-mix(in srgb,var(--chrome) 70%,#4f8fc4))}
+.sm-f button{border:0;background:none;color:#173250;font:14px Galmuri11,sans-serif;cursor:pointer;border-radius:4px;min-height:36px;padding:0 10px;display:flex;align-items:center;gap:6px}
+.sm-f button:hover{background:color-mix(in srgb,#fff 35%,transparent)}
+.sm-f span{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:4px;border:2px solid #fff;font-size:12px}
+.sm-f .k1 span{background:var(--butter)}.sm-f .k2 span{background:var(--pink)}
+.dlg{position:absolute;inset:0;background:color-mix(in srgb,#173250 35%,transparent);display:grid;place-items:center;z-index:20000;padding:16px}
+.dlg .win{position:static;width:min(380px,100%)}
+.dlg form{padding:14px;display:flex;flex-direction:column;gap:8px}
+.dlg input[type=password]{font-size:16px;padding:8px;border:2px solid var(--edge);border-radius:4px;background:var(--soft)}
+.dlg .chk{display:flex;align-items:center;gap:6px;font-size:13px}
+.dlg .err{color:#d0457f;font-size:13px;min-height:1.2em;margin:0}
+.dlg .tip{font-size:12px;color:var(--muted);margin:0}
+.dlg .tip a{color:var(--ink)}
+.dlg .row{display:flex;gap:6px;justify-content:flex-end}
 /* taskbar */
 .task{position:absolute;left:0;right:0;bottom:0;height:40px;background:var(--bar);border-top:2px solid var(--edge);display:flex;align-items:center;gap:6px;padding:0 6px;z-index:9999}
 .start{display:flex;align-items:center;gap:6px;height:32px;padding:0 14px 0 8px;border:2px solid #fff;border-radius:0 14px 14px 0;background:linear-gradient(#9fe3c4,#6fc8a0);color:#1f4a38;font:15px Galmuri14,sans-serif;cursor:pointer}
@@ -157,6 +209,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #e87f
   .task,.smenu{position:fixed}
   .tasks{display:none}
   .note{position:static;align-self:flex-start}
+  .dlg{position:fixed}
   .cal .c{min-height:40px}
 }
 .loadmsg{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);background:var(--win);border:2px solid var(--edge);border-radius:6px;padding:14px 18px;z-index:30000;max-width:90%;text-align:center}
@@ -228,12 +281,51 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #e87f
     </div>
   </section>
 
+  <section class="win" id="w-admin" data-name="관리페이지.exe" style="left:22%;top:4%;width:52%;height:85%" hidden>
+    <div class="tb"><span class="t">관리페이지.exe</span><button class="mn" aria-label="최소화">_</button><button class="cl" aria-label="닫기">×</button></div>
+    <div class="body adm">
+      <div id="aHome">
+        <div class="ahead"><h3>관리 메뉴</h3></div>
+        <ul class="amenu" id="amenu"></ul>
+        <div class="afoot">
+          <button class="btn" id="aLogout">로그아웃</button>
+          <a id="aHist" target="_blank" rel="noopener">GitHub 수정 기록 보기</a>
+          <span class="ok" id="aHomeOk" aria-live="polite"></span>
+        </div>
+        <p class="ahint">저장하면 GitHub의 content.json에 바로 기록돼요. 모든 방문자에게는 1~2분 뒤에 보여요.</p>
+      </div>
+      <form id="aEdit" hidden>
+        <div class="ahead"><button class="btn" type="button" id="aBack">◀ 메뉴</button><h3 id="aTitle"></h3></div>
+        <div id="aFields"></div>
+        <div class="afoot"><button class="btn main" type="submit" id="aSave">저장</button><span class="ok" id="aOk" aria-live="polite"></span></div>
+      </form>
+    </div>
+  </section>
+
   <div class="smenu" id="smenu" hidden>
     <div class="sm-h"><svg class="bunny" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"></svg><span id="smName"></span></div>
     <div class="sm-b">
       <div class="sm-l"><div class="avatar"><svg class="bunny" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"></svg></div></div>
       <div class="sm-r"><h4>프로그램</h4><div class="sm-list" id="smList"></div></div>
     </div>
+    <div class="sm-f">
+      <button class="k1" id="smAdmin"><span>⚙</span>관리페이지</button>
+      <button class="k2" id="smLogin"><span>✦</span><b id="smLoginTxt" style="font-weight:400">로그인</b></button>
+    </div>
+  </div>
+
+  <div class="dlg" id="dlg" hidden>
+    <section class="win" role="dialog" aria-modal="true" aria-labelledby="dlgT">
+      <div class="tb"><span class="t" id="dlgT">관리자 로그인</span><button class="cl" type="button" id="dlgX" aria-label="닫기">×</button></div>
+      <form id="loginForm">
+        <label for="pw">GitHub 토큰</label>
+        <input type="password" id="pw" autocomplete="off" spellcheck="false" placeholder="github_pat_…">
+        <label class="chk"><input type="checkbox" id="keep"> 이 기기에서 로그인 유지</label>
+        <p class="err" id="pwErr" aria-live="polite"></p>
+        <p class="tip">토큰은 <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub에서 발급</a>해요. 이 저장소만 고를 수 있게, Contents 권한은 Read and write로 만들어 주세요. 토큰은 이 브라우저에만 보관되고 GitHub 말고 다른 곳으로는 보내지 않아요.</p>
+        <div class="row"><button class="btn" type="button" id="dlgCancel">취소</button><button class="btn main" type="submit">들어가기</button></div>
+      </form>
+    </section>
   </div>
 
   <div class="task">
@@ -366,15 +458,22 @@ function monthCells(y, mo) {
   const weeks = Math.ceil((first.getDay() + new Date(y, mo + 1, 0).getDate()) / 7);
   return Array.from({length: weeks * 7}, (_, i) => new Date(start.getFullYear(), start.getMonth(), start.getDate() + i));
 }
+const calHead = () => DAYS.map((d, i) => `<div class="h ${i === 0 ? 'sun' : i === 6 ? 'sat' : ''}">${d}</div>`).join('');
+function cellParts(d, k, month, evs, bgMap) {
+  const hol = holName(k);
+  const bg = bgMap && bgMap[k] != null && EVC[bgMap[k]] ? EVC[bgMap[k]].bg : '';
+  const cls = ['c', d.getMonth() !== month ? 'out' : '', k === ymd(today) ? 'today' : '', d.getDay() === 0 ? 'sun' : '', d.getDay() === 6 ? 'sat' : '', hol ? 'hol' : '', bg ? 'bg' : ''].join(' ');
+  const inner = `<div class="top"><span class="dn">${d.getDate()}</span>${hol ? `<span class="hn" title="${esc(hol)}">${esc(holShort(hol))}</span>` : ''}</div>` +
+    (evs || []).map(e => `<i style="${evStyle(e.c)}" title="${esc(e.t)}">${esc(e.t)}</i>`).join('');
+  return {cls, inner, style: bg ? `background:${bg}` : ''};
+}
 let calY = today.getFullYear(), calM = today.getMonth();
 function renderCal() {
   const ev = byDay(S.events);
   $('calTitle').textContent = `${calY}년 ${calM + 1}월`;
-  $('cal').innerHTML = DAYS.map((d, i) => `<div class="h ${i === 0 ? 'sun' : i === 6 ? 'sat' : ''}">${d}</div>`).join('') + monthCells(calY, calM).map(d => {
-    const k = ymd(d), hol = holName(k), bgI = S.dayBg[k];
-    const bg = bgI != null && EVC[bgI] ? EVC[bgI].bg : '';
-    const cls = ['c', d.getMonth() !== calM ? 'out' : '', k === ymd(today) ? 'today' : '', d.getDay() === 0 ? 'sun' : '', d.getDay() === 6 ? 'sat' : '', hol ? 'hol' : '', bg ? 'bg' : ''].join(' ');
-    return `<div class="${cls}" style="${bg ? 'background:' + bg : ''}"><div class="top"><span class="dn">${d.getDate()}</span>${hol ? `<span class="hn" title="${esc(hol)}">${esc(holShort(hol))}</span>` : ''}</div>${(ev[k] || []).map(e => `<i style="${evStyle(e.c)}" title="${esc(e.t)}">${esc(e.t)}</i>`).join('')}</div>`;
+  $('cal').innerHTML = calHead() + monthCells(calY, calM).map(d => {
+    const k = ymd(d), p = cellParts(d, k, calM, ev[k], S.dayBg);
+    return `<div class="${p.cls}" style="${p.style}">${p.inner}</div>`;
   }).join('');
 }
 $('calPrev').addEventListener('click', () => { calM--; if (calM < 0) { calM = 11; calY--; } renderCal(); });
@@ -576,6 +675,7 @@ function front(w) {
   renderTasks();
 }
 function openWin(w) {
+  if (w.id === 'w-admin' && !authed) { askLogin(); return; }
   w.classList.remove('min'); w.hidden = false; front(w);
   if (mobile()) w.scrollIntoView({behavior:'smooth', block:'start'});
 }
@@ -608,7 +708,7 @@ wins.forEach(w => {
 });
 function renderTasks() {
   $('tasks').innerHTML = wins.filter(w => !w.hidden).map(w => `<button data-w="${w.id}" class="${w.classList.contains('min') ? 'min' : ''}">${esc(w.dataset.name)}</button>`).join('');
-  $('smList').innerHTML = wins.map(w => `<button data-w="${w.id}">${esc(w.dataset.name)}</button>`).join('');
+  $('smList').innerHTML = wins.filter(w => w.id !== 'w-admin').map(w => `<button data-w="${w.id}">${esc(w.dataset.name)}</button>`).join('');
 }
 $('tasks').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
@@ -624,8 +724,272 @@ const smenu = $('smenu');
 const setMenu = open => { smenu.hidden = !open; $('start').setAttribute('aria-expanded', String(open)); };
 $('start').addEventListener('click', e => { e.stopPropagation(); setMenu(smenu.hidden); });
 smenu.addEventListener('click', e => { const b = e.target.closest('button[data-w]'); if (b) { openWin($(b.dataset.w)); setMenu(false); } });
-document.addEventListener('click', e => { if (!smenu.hidden && !e.target.closest('#smenu')) setMenu(false); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+document.addEventListener('click', e => { if (!smenu.hidden && !e.target.closest('#smenu') && !e.target.closest('#dlg')) setMenu(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { setMenu(false); hideLogin(); } });
+
+/* ---------- admin: edits go straight into content.json on GitHub ---------- */
+// 비밀번호 대신 GitHub 토큰으로 저장해요. 토큰은 이 코드 안에 없고, 입력한 사람의 브라우저에만 보관돼요.
+// 토큰은 api.github.com에만 보내요. 저장소에 쓸 권한이 있는지는 GitHub 서버가 확인해요.
+const GH_FALLBACK = 'qhtjd8989/qhtjd8989.github.io'; // github.io가 아닌 곳(내 컴퓨터 등)에서 열 때 쓸 저장소
+const GH = (() => {
+  const h = location.hostname;
+  if (h.endsWith('.github.io')) {
+    const seg = location.pathname.split('/').filter(Boolean)[0];
+    return {owner: h.slice(0, -'.github.io'.length), repo: seg && !seg.includes('.') ? seg : h};
+  }
+  const [owner, repo] = GH_FALLBACK.split('/');
+  return {owner, repo};
+})();
+const API = `https://api.github.com/repos/${GH.owner}/${GH.repo}/contents/content.json`;
+$('aHist').href = `https://github.com/${GH.owner}/${GH.repo}/commits`;
+const TOKEN_KEY = 'room-gh-token';
+let token = '';
+try { token = sessionStorage.getItem(TOKEN_KEY) || localStorage.getItem(TOKEN_KEY) || ''; } catch (e) {}
+let authed = !!token;
+const ghHeaders = t => ({'Accept': 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', 'Authorization': 'Bearer ' + t});
+const b64enc = s => { const b = new TextEncoder().encode(s); let bin = ''; for (let i = 0; i < b.length; i += 0x8000) bin += String.fromCharCode(...b.subarray(i, i + 0x8000)); return btoa(bin); };
+const b64dec = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g, '')), c => c.charCodeAt(0)));
+let R = null, sha = '';
+async function loadRemote() {
+  const r = await fetch(API, {cache: 'no-store', headers: ghHeaders(token)});
+  if (!r.ok) throw r.status;
+  const j = await r.json();
+  R = JSON.parse(b64dec(j.content)); sha = j.sha;
+}
+async function saveRemote(msg) {
+  const body = JSON.stringify(R, null, 2) + '\n';
+  const r = await fetch(API, {method: 'PUT', cache: 'no-store', headers: Object.assign({'Content-Type': 'application/json'}, ghHeaders(token)), body: JSON.stringify({message: msg, content: b64enc(body), sha})});
+  if (!r.ok) throw r.status;
+  sha = (await r.json()).content.sha;
+}
+const errText = s => s === 401 ? '토큰이 맞지 않거나 기간이 끝났어요. 로그아웃한 뒤 새 토큰으로 로그인해 주세요.'
+  : s === 403 || s === 404 ? '이 토큰에는 이 저장소를 고칠 권한이 없어요. 토큰의 저장소 선택과 Contents: Read and write 권한을 확인해 주세요.'
+  : '저장하지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.';
+
+function syncLoginLabel() { $('smLoginTxt').textContent = authed ? '로그아웃' : '로그인'; }
+function askLogin() { setMenu(false); $('dlg').hidden = false; $('pw').value = ''; $('keep').checked = false; $('pwErr').textContent = ''; $('pw').focus(); }
+function hideLogin() { $('dlg').hidden = true; $('pw').value = ''; }
+function logout() {
+  authed = false; token = ''; R = null; sha = '';
+  try { sessionStorage.removeItem(TOKEN_KEY); localStorage.removeItem(TOKEN_KEY); } catch (e) {}
+  closeWin($('w-admin')); syncLoginLabel();
+}
+async function openAdmin() {
+  openWin($('w-admin'));
+  adminHome();
+  $('amenu').inert = true;
+  setOk($('aHomeOk'), 'GitHub에서 최신 내용을 불러오는 중…');
+  try { await loadRemote(); setOk($('aHomeOk'), ''); }
+  catch (s) { R = null; setOk($('aHomeOk'), s === 401 ? errText(401) : '내용을 불러오지 못했어요. 창을 닫았다가 다시 열어 주세요.', true); }
+  $('amenu').inert = false;
+}
+$('loginForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const t = $('pw').value.trim();
+  if (!t) { $('pwErr').textContent = '토큰을 붙여넣어 주세요.'; return; }
+  $('pwErr').textContent = '확인하는 중…';
+  try {
+    const r = await fetch('https://api.github.com/user', {cache: 'no-store', headers: ghHeaders(t)});
+    if (!r.ok) throw r.status;
+    const u = await r.json();
+    if (String(u.login).toLowerCase() !== GH.owner.toLowerCase()) { $('pwErr').textContent = '이 사이트 주인 계정의 토큰이 아니에요.'; return; }
+  } catch (err) { $('pwErr').textContent = '토큰을 확인하지 못했어요. 다시 복사해서 붙여넣어 주세요.'; return; }
+  token = t; authed = true;
+  try { ($('keep').checked ? localStorage : sessionStorage).setItem(TOKEN_KEY, t); } catch (err) {}
+  hideLogin(); syncLoginLabel(); openAdmin();
+});
+$('dlgX').addEventListener('click', hideLogin);
+$('dlgCancel').addEventListener('click', hideLogin);
+$('smAdmin').addEventListener('click', () => { setMenu(false); if (authed) openAdmin(); else askLogin(); });
+$('smLogin').addEventListener('click', () => { setMenu(false); if (authed) logout(); else askLogin(); });
+$('aLogout').addEventListener('click', logout);
+syncLoginLabel();
+
+/* admin sections: each edits one part of R (the content.json from GitHub) */
+const lines = v => v.split('\n').map(s => s.trim()).filter(Boolean);
+const listText = v => (Array.isArray(v) ? v : String(v || '').split(',')).map(s => String(s).trim()).filter(Boolean).join(', ');
+const listVal = v => v.split(',').map(s => s.trim()).filter(Boolean);
+function stopPlayer() {
+  if (ytReady) { try { yt.stopVideo(); } catch (e) {} }
+  cur = -1; pending = null; setBig(false); resetStage(); $('pmsg').textContent = '';
+}
+const SECTIONS = {
+  profile: {
+    ic: '♥', title: '프로필', sub: '이름, 프로필 정보, 한 줄 소개',
+    form: () => `<label for="f-name">이름</label><input type="text" id="f-name" value="${esc(R.name)}">
+      <label for="f-facts">프로필 정보 (한 줄에 하나)</label><textarea id="f-facts">${esc((R.profile || []).join('\n'))}</textarea>
+      <label for="f-intro">한 줄 소개</label><textarea id="f-intro">${esc(R.intro)}</textarea>`,
+    save: () => { R.name = $('f-name').value.trim(); R.profile = lines($('f-facts').value); R.intro = $('f-intro').value.trim(); }
+  },
+  week: {
+    ic: '▤', title: '이번 주 일정표', sub: '요일마다 반복되는 일정',
+    form: () => `<p class="ahint">비워 두면 "일정 없음"으로 보여요. "휴"나 "쉬"가 들어가면 노란색으로 표시돼요.</p><div class="week">${WEEK.map((d, i) => `<span>${d}</span><input type="text" id="f-w${i}" value="${esc((R.week || {})[d] || '')}" aria-label="${d}요일 일정">`).join('')}</div>`,
+    save: () => { R.week = {}; WEEK.forEach((d, i) => R.week[d] = $('f-w' + i).value.trim()); }
+  },
+  cal: {
+    ic: '▦', title: '캘린더 일정', sub: '달력에서 날짜를 눌러 일정 넣기, 고치기, 색 정하기',
+    form: () => `<p class="ahint">날짜를 누르면 아래에서 그날 일정을 넣고 고칠 수 있어요. 다 고친 뒤 저장을 눌러 주세요.</p>
+      <div class="calhead"><button class="btn" type="button" id="acPrev" aria-label="이전 달">◀</button><b id="acTitle"></b><button class="btn" type="button" id="acNext" aria-label="다음 달">▶</button><button class="btn" type="button" id="acToday">오늘</button></div>
+      <div class="cal acal" id="acal"></div>
+      <div class="dayed" id="dayed"></div>`,
+    mount: () => {
+      evDraft = (Array.isArray(R.events) ? R.events : []).filter(e => e && e.date).map(e => ({d: String(e.date).trim(), t: String(e.text || ''), c: colorIdx(e.color)}));
+      bgDraft = {}; Object.entries(R.dayColors || {}).forEach(([k, v]) => bgDraft[k.trim()] = colorIdx(v));
+      drawAdminCal();
+    },
+    save: () => {
+      syncDayEditor();
+      R.events = evDraft.filter(e => e.t.trim()).sort((a, b) => a.d < b.d ? -1 : a.d > b.d ? 1 : 0).map(e => ({date: e.d, text: e.t.trim(), color: EVC[e.c].n}));
+      R.dayColors = {}; Object.keys(bgDraft).sort().forEach(k => R.dayColors[k] = EVC[bgDraft[k]].n);
+    }
+  },
+  songs: {
+    ic: '♫', title: '플레이리스트', sub: '유튜브 링크만 넣으면 제목, 가수, 시간이 채워져요',
+    form: () => `<p class="ahint">유튜브 링크를 붙여넣으면 제목과 가수가 흐린 글씨로 자동으로 보여요. 그대로 두면 자동, 바꾸고 싶을 때만 적어 주세요.</p><div id="f-songs">${(R.songs || []).map(s => songRow(typeof s === 'string' ? {link: s} : s)).join('')}</div><div class="afoot"><button class="btn" type="button" id="f-add">+ 곡 추가</button></div>`,
+    save: () => {
+      R.songs = [...document.querySelectorAll('#f-songs .srow')].map(r => {
+        const o = {link: r.querySelector('.su').value.trim()};
+        const t = r.querySelector('.st').value.trim(), a = r.querySelector('.sa').value.trim();
+        if (t) o.title = t; if (a) o.artist = a;
+        return o;
+      }).filter(s => s.link || s.title);
+    }
+  },
+  likes: {
+    ic: '✿', title: '좋아하는 것', sub: '좋아해요, 요즘 빠진 것',
+    form: () => `<label for="f-l1">좋아해요 (쉼표로 구분)</label><input type="text" id="f-l1" value="${esc(listText(R.likes))}">
+      <label for="f-l2">요즘 빠진 것 (쉼표로 구분)</label><input type="text" id="f-l2" value="${esc(listText(R.lately))}">`,
+    save: () => { R.likes = listVal($('f-l1').value); R.lately = listVal($('f-l2').value); }
+  },
+  memo: {
+    ic: '✎', title: '메모장 첫 글', sub: '처음 온 방문자에게 보이는 메모장 내용',
+    form: () => `<label for="f-memo">메모장 내용</label><textarea id="f-memo" style="min-height:160px">${esc(R.memo)}</textarea><p class="ahint">방문자가 메모장에 직접 쓴 글은 그 사람 브라우저에만 남아요.</p>`,
+    save: () => { R.memo = $('f-memo').value; }
+  }
+};
+let rowId = 0;
+function songRow(sg) {
+  const k = ++rowId, id = ytId(sg.link), c = infoCache[id] || {};
+  return `<div class="srow" data-vid="${esc(id)}"><div class="full"><label for="su${k}">유튜브 링크</label><input type="text" class="su" id="su${k}" value="${esc(sg.link || '')}" placeholder="https://www.youtube.com/watch?v=…"><small class="sst ahint" aria-live="polite"></small></div><div><label for="st${k}">제목</label><input type="text" class="st" id="st${k}" value="${esc(sg.title || '')}" placeholder="${esc(c.t || '비워 두면 자동')}"></div><div><label for="sa${k}">가수</label><input type="text" class="sa" id="sa${k}" value="${esc(sg.artist || '')}" placeholder="${esc(c.a || '비워 두면 자동')}"></div><button class="btn" type="button" data-del aria-label="이 곡 삭제">삭제</button><div><label for="sd${k}">시간</label><input type="text" class="sd" id="sd${k}" value="${c.dur ? mmss(c.dur) : ''}" placeholder="자동" readonly></div></div>`;
+}
+async function fillFromLink(row) {
+  const raw = row.querySelector('.su').value.trim(), id = ytId(raw), st = row.querySelector('.sst');
+  if (!id) { st.textContent = raw ? '유튜브 링크가 아니에요.' : ''; return; }
+  if (row.dataset.vid === id && row.dataset.done) return;
+  row.dataset.vid = id; row.dataset.done = '1';
+  st.textContent = '노래 정보를 가져오는 중…';
+  const [j, d] = await Promise.all([fetchOembed(id), probeDuration(id)]);
+  if (row.dataset.vid !== id) return;
+  if (j) { const info = splitInfo(j); cacheInfo(id, info); row.querySelector('.st').placeholder = info.t; row.querySelector('.sa').placeholder = info.a; }
+  if (d) { cacheInfo(id, {dur: d}); row.querySelector('.sd').value = mmss(d); }
+  st.textContent = j ? '가져왔어요. 흐린 글씨 그대로 두면 자동으로 보여요.' : '정보를 가져오지 못했어요. 제목과 가수를 직접 적어 주세요.';
+}
+$('aFields').addEventListener('change', e => { if (e.target.classList.contains('su')) fillFromLink(e.target.closest('.srow')); });
+$('aFields').addEventListener('paste', e => { if (e.target.classList.contains('su')) setTimeout(() => fillFromLink(e.target.closest('.srow')), 0); });
+
+/* admin calendar: month grid + editor for the selected day */
+let evDraft = [], bgDraft = {}, acY = today.getFullYear(), acM = today.getMonth(), acSel = ymd(today);
+function syncDayEditor() {
+  const b = document.querySelector('#dayed input[name=daybg]:checked');
+  if (b) { if (+b.value < 0) delete bgDraft[acSel]; else bgDraft[acSel] = +b.value; }
+  document.querySelectorAll('#dayed .evrow').forEach(r => {
+    const e = evDraft[+r.dataset.i]; if (!e) return;
+    e.t = r.querySelector('input[type=text]').value;
+    const c = r.querySelector('input[type=radio]:checked'); if (c) e.c = +c.value;
+  });
+}
+function drawAdminCal() {
+  if (!$('acal')) return;
+  const ev = byDay(evDraft);
+  $('acTitle').textContent = `${acY}년 ${acM + 1}월`;
+  $('acal').innerHTML = calHead() + monthCells(acY, acM).map(d => {
+    const k = ymd(d), p = cellParts(d, k, acM, ev[k], bgDraft);
+    return `<div class="${p.cls}${k === acSel ? ' sel' : ''}" style="${p.style}" data-d="${k}" role="button" tabindex="0" aria-label="${d.getMonth()+1}월 ${d.getDate()}일 일정 고치기">${p.inner}</div>`;
+  }).join('');
+  const [, m, dd] = acSel.split('-').map(Number);
+  const hol = holName(acSel);
+  const rows = evDraft.map((e, i) => ({e, i})).filter(x => x.e.d === acSel);
+  const curBg = bgDraft[acSel] != null ? bgDraft[acSel] : -1;
+  $('dayed').innerHTML = `<h4>${m}월 ${dd}일${hol ? ` (${esc(hol)})` : ''}</h4>` +
+    `<label style="margin:0 0 4px">칸 배경색</label><div class="sw bgsw" role="radiogroup" aria-label="칸 배경색"><label title="없음"><input type="radio" name="daybg" value="-1" ${curBg === -1 ? 'checked' : ''} aria-label="배경색 없음"><span class="none"></span></label>${EVC.map((c, ci) => `<label title="${c.n}"><input type="radio" name="daybg" value="${ci}" ${ci === curBg ? 'checked' : ''} aria-label="${c.n}"><span style="background:${c.bg}"></span></label>`).join('')}</div>` +
+    `<label style="margin:0 0 4px">일정</label>` +
+    (rows.length ? '' : '<p class="ahint" style="margin:0 0 8px">아직 일정이 없어요.</p>') +
+    rows.map(({e, i}) => `<div class="evrow" data-i="${i}"><input type="text" value="${esc(e.t)}" placeholder="일정 내용" aria-label="일정 내용">
+      <div class="sw" role="radiogroup" aria-label="일정 색상">${EVC.map((c, ci) => `<label title="${c.n}"><input type="radio" name="evc${i}" value="${ci}" ${ci === (e.c || 0) ? 'checked' : ''} aria-label="${c.n}"><span style="background:${c.bg}"></span></label>`).join('')}</div>
+      <button class="btn" type="button" data-evdel="${i}">삭제</button></div>`).join('') +
+    `<button class="btn" type="button" id="evAdd">+ 이 날짜에 일정 추가</button>`;
+}
+$('aFields').addEventListener('input', e => {
+  if (!e.target.closest('#dayed') || e.target.type !== 'text') return;
+  syncDayEditor();
+  const cell = document.querySelector(`#acal .c[data-d="${acSel}"]`);
+  if (cell) { const d = new Date(+acSel.slice(0, 4), +acSel.slice(5, 7) - 1, +acSel.slice(8)); cell.innerHTML = cellParts(d, acSel, acM, byDay(evDraft)[acSel], bgDraft).inner; }
+});
+$('aFields').addEventListener('change', e => { if (e.target.type === 'radio' && e.target.closest('#dayed')) { syncDayEditor(); drawAdminCal(); } });
+$('aFields').addEventListener('keydown', e => { const c = e.target.closest('#acal .c[data-d]'); if (c && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); c.click(); } });
+$('aFields').addEventListener('click', e => {
+  const t = e.target;
+  if (t.id === 'f-add') { $('f-songs').insertAdjacentHTML('beforeend', songRow({})); return; }
+  const sdel = t.closest('[data-del]'); if (sdel) { sdel.closest('.srow').remove(); return; }
+  if (!$('acal')) return;
+  if (t.id === 'acPrev' || t.id === 'acNext' || t.id === 'acToday') {
+    syncDayEditor();
+    if (t.id === 'acToday') { acY = today.getFullYear(); acM = today.getMonth(); }
+    else { acM += t.id === 'acNext' ? 1 : -1; if (acM < 0) { acM = 11; acY--; } if (acM > 11) { acM = 0; acY++; } }
+    drawAdminCal(); return;
+  }
+  const cell = t.closest('#acal .c[data-d]');
+  if (cell) { syncDayEditor(); acSel = cell.dataset.d; const [y, m] = acSel.split('-').map(Number); acY = y; acM = m - 1; drawAdminCal(); return; }
+  if (t.id === 'evAdd') { syncDayEditor(); evDraft.push({d: acSel, t: '', c: 0}); drawAdminCal(); const ins = document.querySelectorAll('#dayed .evrow input[type=text]'); if (ins.length) ins[ins.length - 1].focus(); return; }
+  const del = t.closest('[data-evdel]');
+  if (del) { syncDayEditor(); evDraft.splice(+del.dataset.evdel, 1); drawAdminCal(); }
+});
+
+/* admin menu and saving */
+const setOk = (el, msg, bad) => { el.textContent = msg; el.classList.toggle('bad', !!bad); };
+$('amenu').innerHTML = Object.entries(SECTIONS).map(([k, s]) => `<li><button data-sec="${k}"><span class="ic">${s.ic}</span><span>${s.title}<small>${s.sub}</small></span><span class="go">▶</span></button></li>`).join('');
+let curSec = null, saving = false;
+function adminHome() { $('aEdit').hidden = true; $('aHome').hidden = false; setOk($('aHomeOk'), ''); curSec = null; }
+function adminOpen(k) {
+  if (!R) { setOk($('aHomeOk'), '아직 GitHub에서 내용을 불러오지 못했어요.', true); return; }
+  curSec = k;
+  $('aTitle').textContent = SECTIONS[k].title;
+  $('aFields').innerHTML = SECTIONS[k].form();
+  if (SECTIONS[k].mount) SECTIONS[k].mount();
+  setOk($('aOk'), '');
+  $('aHome').hidden = true; $('aEdit').hidden = false;
+}
+$('amenu').addEventListener('click', e => { const b = e.target.closest('button[data-sec]'); if (b) adminOpen(b.dataset.sec); });
+$('aBack').addEventListener('click', adminHome);
+function applyContent(sec) {
+  normalize(structuredClone(R));
+  if (sec === 'songs') stopPlayer();
+  if (sec === 'memo') { memo.value = C.memo || ''; try { localStorage.removeItem(MEMO_KEY); } catch (e) {} }
+  renderAll();
+  if (sec === 'songs' && apiReady) { filled = true; fillSongInfo(); }
+}
+$('aEdit').addEventListener('submit', async e => {
+  e.preventDefault();
+  if (!authed || !curSec || !R || saving) return;
+  const k = curSec, sec = SECTIONS[k], before = JSON.stringify(R);
+  sec.save();
+  if (JSON.stringify(R) === before) { setOk($('aOk'), '바뀐 내용이 없어요.'); return; }
+  saving = true; $('aSave').disabled = true;
+  setOk($('aOk'), 'GitHub에 저장하는 중…');
+  try {
+    await saveRemote(`관리페이지: ${sec.title} 수정`);
+    setOk($('aOk'), '저장했어요. 1~2분 뒤 모든 방문자에게 보여요.');
+    applyContent(k);
+  } catch (s) {
+    R = JSON.parse(before);
+    if (s === 409) {
+      try { await loadRemote(); } catch (err) {}
+      adminOpen(k);
+      setOk($('aOk'), 'GitHub에서 파일이 먼저 바뀌어 있어서 최신 내용을 다시 불러왔어요. 한 번 더 고쳐서 저장해 주세요.', true);
+    } else setOk($('aOk'), errText(s), true);
+  }
+  saving = false; $('aSave').disabled = false;
+});
 
 /* ---------- clock ---------- */
 function tick() {
