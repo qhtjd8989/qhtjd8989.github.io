@@ -44,15 +44,10 @@
   },
   "songs": [
     {
-      "link": "https://www.youtube.com/watch?v=T3BLKr4C-IY",
-      "artist": "김승민"
-    },
-    {
-      "link": "https://www.youtube.com/watch?v=IpGvAXxG4vQ",
-      "title": "Chase the Star (라이브)"
-    },
-    {
       "link": "https://www.youtube.com/watch?v=ziktREWPVfc&list=RDziktREWPVfc&start_radio=1"
+    },
+    {
+      "link": "https://www.youtube.com/watch?v=CCNI66vlzZE&list=RDCCNI66vlzZE&start_radio=1"
     }
   ],
   "likes": [
