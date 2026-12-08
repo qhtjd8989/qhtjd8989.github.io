@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>최보성의 방</title>
+<meta name="description" content="옛날 컴퓨터 바탕화면처럼 꾸민 하늘색 자기소개 페이지">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
+<style>
+/* VOICE personal page, cute and playful, an occasion piece
+   IDEA an old pastel computer desktop: each part of the introduction is a program window
+   PICTURE the whole desktop: pixel sky, rainbow, sun and hills, draggable windows, icons, taskbar; a YouTube music player
+   COLOUR lilac sky, mint hills, window chrome in lavender with pink buttons, plum ink; night version in deep violet
+   TYPE Galmuri14 for titles + Galmuri11 for text (pixel Korean)
+   LAYOUT laptop: free-floating windows over a fixed 16:10 desktop; phone: icons row, then windows stacked, taskbar at bottom */
+:root{color-scheme:light;--sky1:light-dark(#b8e6ff,#b8e6ff);--sky2:light-dark(#f2fbff,#f2fbff);--hill:light-dark(#bfeccf,#2f6b5c);--hill2:light-dark(#9fdcb6,#255448);--win:light-dark(#f6fbff,#142d47);--chrome:light-dark(#7cc3f0,#3d7fb8);--chrome2:light-dark(#bfe5fb,#5b9bd1);--edge:light-dark(#4c95cf,#9fd3ff);--ink:light-dark(#1d3a57,#e6f4ff);--muted:light-dark(#557391,#a9c6e0);--soft:light-dark(#e2f2fd,#1d4064);--pink:light-dark(#ffc4dc,#e69ab9);--mint:light-dark(#c4f0dc,#6fbf9f);--butter:light-dark(#fff1b8,#d9c370);--bar:light-dark(#a8d8f6,#1a3d5f);--sun:light-dark(#ffd65c,#ffe28a);--sun2:light-dark(#ffb84d,#f5c86a);--rbop:.85}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:light-dark(#d6eefc,#0a1b2e);color:var(--ink);font:14px/1.6 Galmuri11,"Gowun Dodum",system-ui,sans-serif;overflow-x:clip;display:flex;align-items:center;justify-content:center}
+[hidden]{display:none!important}
+.desk{position:relative;width:min(100vw,1240px);aspect-ratio:16/10;max-height:100vh;overflow:hidden;background:linear-gradient(var(--sky1),var(--sky2) 70%);border-left:2px solid var(--edge);border-right:2px solid var(--edge)}
+.scene{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.icons{position:absolute;left:16px;top:14px;display:grid;grid-template-columns:repeat(2,76px);gap:4px;z-index:1}
+.ico{background:none;border:0;padding:6px 2px;color:var(--ink);font:12px Galmuri11,sans-serif;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;border-radius:6px;min-height:44px}
+.ico:hover,.ico:focus-visible{background:color-mix(in srgb,var(--win) 60%,transparent);outline:none}
+.ico svg{width:34px;height:34px}
+.win{position:absolute;background:var(--win);border:2px solid var(--edge);border-radius:8px 8px 4px 4px;box-shadow:4px 4px 0 color-mix(in srgb,var(--edge) 45%,transparent);display:flex;flex-direction:column}
+.win.min{display:none}
+.tb{display:flex;align-items:center;gap:8px;padding:4px 6px 4px 10px;background:linear-gradient(var(--chrome2),var(--chrome));color:#173250;font:15px Galmuri14,sans-serif;border-radius:6px 6px 0 0;cursor:grab;user-select:none;touch-action:none}
+.tb .t{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb button{width:24px;height:22px;border:2px solid #fff;border-radius:4px;background:var(--pink);color:#5b2340;font:12px Galmuri11,sans-serif;cursor:pointer;line-height:1;padding:0}
+.tb button.mn{background:var(--butter);color:#5a4a10}
+.win.front .tb{background:linear-gradient(var(--chrome),color-mix(in srgb,var(--chrome) 70%,#4f8fc4))}
+.body{padding:10px;overflow:auto;flex:1}
+.btn{min-height:34px;padding:0 12px;border:2px solid var(--edge);border-radius:4px;background:var(--soft);color:var(--ink);font:13px Galmuri11,sans-serif;cursor:pointer}
+.btn.main{background:var(--pink);color:#5b2340}
+/* profile */
+.prof{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.avatar{background:linear-gradient(var(--soft),var(--pink));border:2px solid var(--edge);border-radius:4px;display:flex;align-items:center;justify-content:center;aspect-ratio:1}
+.avatar svg{width:86%;height:auto}
+.facts{border:2px solid var(--edge);border-radius:4px;padding:8px 10px;display:flex;flex-direction:column;justify-content:space-between}
+.facts ul{list-style:none;margin:0;padding:0}
+.facts li{padding:2px 0}
+.facts li::before{content:"♥ ";color:#e87fae}
+.facts p{margin:8px 0 0;text-align:center;color:var(--muted);font-size:13px;white-space:pre-line}
+.addr{display:flex;margin-bottom:10px;font-size:12px}
+.addr span{flex:1;border:2px solid var(--edge);border-radius:4px;padding:2px 8px;background:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* schedule */
+.sch{list-style:none;margin:0;padding:0}
+.sch li{display:grid;grid-template-columns:22px 52px minmax(0,1fr);gap:6px;align-items:center;padding:5px 4px;border-bottom:2px dashed var(--soft)}
+.sch li.today{background:var(--butter);color:#4a3d0c;border-radius:4px;border-bottom-color:transparent}
+.sch .d,.sch .dt{font:15px Galmuri14,sans-serif;white-space:nowrap}
+.ev{border-left:4px solid #7fd0aa;background:var(--mint);color:#1f4a38;padding:1px 8px;border-radius:2px;font-size:13px}
+.ev.rest{border-color:#e6b84a;background:var(--butter);color:#4a3d0c}
+.sch .no{color:var(--muted);font-size:13px}
+.sch li.today .no{color:#6b5d2a}
+/* calendar */
+.calhead{display:flex;align-items:center;gap:6px;margin-bottom:8px}
+.calhead b{flex:1;text-align:center;font:17px Galmuri14,sans-serif;font-weight:400}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+.cal .h{text-align:center;font-size:12px;color:var(--muted)}
+
+.cal .c{min-height:52px;border:2px solid var(--soft);border-radius:4px;padding:2px 4px;font-size:12px;display:flex;flex-direction:column;gap:2px}
+.cal .c .top{display:flex;justify-content:space-between;align-items:baseline;gap:4px}
+.cal .c .hn{font-size:10px;line-height:1.2;color:#e8507f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right}
+.cal .c.sun .dn,.cal .c.hol .dn{color:#e8507f}
+.cal .c.sat .dn{color:#5a8af0}
+.cal .c.bg{color:#3a2f57}
+.cal .c.bg.sun .dn,.cal .c.bg.hol .dn,.cal .c.bg .hn{color:#d0336a}
+.cal .c.bg.sat .dn{color:#2f5fc8}
+.cal .h.sun{color:#e8507f}.cal .h.sat{color:#5a8af0}
+.cal .c.out{opacity:.35}
+.cal .c.today{border-color:#e87fae;box-shadow:inset 0 0 0 1px #e87fae}
+.cal .c.today .dn{background:#e87fae;color:#fff!important;border-radius:3px;padding:0 4px}
+.cal .c i{font-style:normal;font-size:11px;line-height:1.3;background:var(--mint);color:#1f4a38;border-radius:2px;padding:0 3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* player */
+.player .body{display:flex;flex-direction:column;gap:8px;overflow:hidden;background:linear-gradient(var(--win),var(--soft))}
+.stage{display:grid;grid-template-columns:128px minmax(0,1fr);gap:10px;align-items:center;border:2px solid var(--edge);border-radius:4px;background:var(--win);padding:6px;transition:all .25s}
+.stage .cover{width:128px;height:72px;min-height:0;flex:none}
+#ytp{position:absolute;inset:0;width:100%;height:100%;border:0}
+.ph{position:absolute;inset:0;background:linear-gradient(var(--soft),var(--pink));display:grid;place-items:center}
+.ph svg{position:static!important;width:auto!important;height:80%!important;aspect-ratio:1}
+.stage .meta{font-size:13px}
+.stage .meta b{display:block;font:15px Galmuri14,sans-serif;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stage .meta small{color:var(--muted);font-size:12px}
+.player.big .stage{grid-template-columns:minmax(0,1fr);flex:1;align-content:stretch}
+.player.big .stage .cover{width:100%;height:auto;flex:1;min-height:160px}
+.player.big .stage{grid-template-rows:minmax(0,1fr) auto;align-items:stretch}
+.player.big .trkwrap{display:none}
+.trkwrap{flex:1;min-height:120px;border:2px solid var(--edge);border-radius:4px;background:var(--win);overflow:hidden;display:flex;flex-direction:column}
+.trkwrap h4{margin:0;padding:4px 8px;font:13px Galmuri14,sans-serif;font-weight:400;color:var(--muted);border-bottom:2px solid var(--soft)}
+.trk{list-style:none;margin:0;padding:0;overflow-y:auto;flex:1}
+.trk button{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:8px;align-items:center;width:100%;text-align:left;border:0;border-bottom:1px solid var(--soft);background:none;color:var(--ink);font:13px Galmuri11,sans-serif;padding:6px 8px;cursor:pointer;min-height:40px}
+.trk button:hover,.trk button:focus-visible{background:var(--soft);outline:none}
+.trk button.on{outline:2px solid var(--edge);outline-offset:-2px}
+.trk small{display:block;color:var(--muted);font-size:12px}
+.trk .tm{font-size:12px;white-space:nowrap;color:var(--muted)}
+.cover{position:relative;border:2px solid var(--edge);border-radius:4px;background:#1c1630;overflow:hidden}
+.cover svg{position:absolute;inset:0;width:100%;height:100%}
+.pmsg{font-size:12px;color:#d0457f;text-align:center;min-height:1em;margin:-4px 0}
+input[type=range]{width:100%;accent-color:#e87fae;margin:0;height:18px}
+.ctrl{display:flex;align-items:center;gap:4px;border-top:2px solid var(--soft);padding-top:6px}
+.ctrl button{min-width:40px;height:36px;border:0;border-radius:4px;background:none;color:var(--ink);font:14px Galmuri14,sans-serif;cursor:pointer;padding:0 8px}
+.ctrl button:hover{background:var(--soft)}
+.ctrl #pPlay{background:var(--pink);color:#5b2340;min-width:44px}
+.ctrl .tm{font-size:12px;white-space:nowrap;color:var(--muted);margin-left:6px}
+.ctrl .sp{flex:1}
+.ctrl svg{width:22px;height:22px;display:block}
+.volw{position:relative}
+.volpop{position:absolute;right:0;bottom:44px;display:flex;align-items:center;gap:8px;width:210px;background:var(--win);border:2px solid var(--edge);border-radius:6px;padding:4px 10px 4px 4px;box-shadow:3px 3px 0 color-mix(in srgb,var(--edge) 45%,transparent);z-index:5}
+.volpop input{flex:1}
+.volpop span{font-size:12px;min-width:26px;text-align:right;color:var(--muted)}
+/* likes */
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{padding:3px 10px;border:2px solid var(--edge);border-radius:99px;font-size:13px}
+.chips span:nth-child(3n+1){background:var(--pink);color:#5b2340}
+.chips span:nth-child(3n+2){background:var(--mint);color:#1f4a38}
+.chips span:nth-child(3n){background:var(--butter);color:#4a3d0c}
+.likes h3{font:15px Galmuri14,sans-serif;margin:0 0 6px}
+.likes h3+.chips{margin-bottom:12px}
+/* memo */
+.menu{display:flex;gap:12px;font-size:12px;color:var(--muted);padding:0 2px 6px;border-bottom:2px solid var(--soft);margin-bottom:6px}
+.memo .body{overflow:hidden}
+textarea,input[type=text],input[type=password]{font:14px/1.6 Galmuri11,sans-serif;color:var(--ink)}
+#memo{width:100%;height:calc(100% - 30px);min-height:110px;resize:none;border:0;background:transparent;outline:none}
+/* taskbar */
+.task{position:absolute;left:0;right:0;bottom:0;height:40px;background:var(--bar);border-top:2px solid var(--edge);display:flex;align-items:center;gap:6px;padding:0 6px;z-index:9999}
+.start{display:flex;align-items:center;gap:6px;height:32px;padding:0 14px 0 8px;border:2px solid #fff;border-radius:0 14px 14px 0;background:linear-gradient(#9fe3c4,#6fc8a0);color:#1f4a38;font:15px Galmuri14,sans-serif;cursor:pointer}
+.tasks{display:flex;gap:4px;flex:1;overflow:hidden}
+.tasks button{flex:0 1 130px;height:30px;border:2px solid var(--edge);border-radius:4px;background:var(--win);color:var(--ink);font:12px Galmuri11,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;padding:0 8px}
+.tasks button.min{opacity:.6}
+.clock{font-size:13px;padding:0 10px;white-space:nowrap;margin-left:auto}
+/* start menu */
+.smenu{position:absolute;left:6px;bottom:44px;width:min(420px,calc(100% - 12px));background:var(--win);border:2px solid var(--edge);border-radius:8px 8px 4px 4px;box-shadow:4px 4px 0 color-mix(in srgb,var(--edge) 45%,transparent);z-index:10000;overflow:hidden}
+.sm-h{display:flex;align-items:center;gap:10px;padding:8px 12px;background:linear-gradient(var(--chrome2),var(--chrome));color:#173250;font:18px Galmuri14,sans-serif}
+.sm-h svg{width:30px;height:30px;border:2px solid #fff;border-radius:4px;background:var(--pink)}
+.sm-b{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+.sm-l{padding:14px;border-right:2px solid var(--soft);display:flex;align-items:center}
+.sm-l .avatar{width:100%}
+.sm-r{padding:10px 12px}
+.sm-r h4{margin:0 0 6px;padding-bottom:4px;border-bottom:3px solid var(--edge);font:15px Galmuri14,sans-serif;font-weight:400}
+.sm-list{max-height:220px;overflow-y:auto;display:flex;flex-direction:column;gap:5px;padding-right:2px}
+.sm-r button{text-align:left;border:2px solid var(--edge);padding:4px 10px;background:var(--soft);color:var(--ink);font:14px Galmuri11,sans-serif;cursor:pointer;border-radius:4px;min-height:36px}
+.sm-r button:hover{background:var(--pink)}
+.note{position:absolute;right:10px;top:8px;font-size:12px;color:var(--muted);background:color-mix(in srgb,var(--win) 70%,transparent);padding:2px 8px;border-radius:4px;margin:0}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #e87fae;outline-offset:1px}
+@media(max-width:760px){
+  body{display:block}
+  .desk{aspect-ratio:auto;max-height:none;min-height:100vh;border:0;padding:12px 12px 56px;display:flex;flex-direction:column;gap:12px}
+  .scene{position:fixed}
+  .icons{position:static;grid-template-columns:repeat(4,minmax(0,1fr))}
+  .win{position:static!important;width:auto!important;height:auto!important}
+  .tb{cursor:default}
+  #memo{height:160px}
+  .player .screen{height:260px;flex:none}
+  .task,.smenu{position:fixed}
+  .tasks{display:none}
+  .note{position:static;align-self:flex-start}
+  .cal .c{min-height:40px}
+}
+.loadmsg{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);background:var(--win);border:2px solid var(--edge);border-radius:6px;padding:14px 18px;z-index:30000;max-width:90%;text-align:center}
+</style>
+</head>
+<body>
+<div class="desk" id="desk">
+  <svg class="scene" id="scene" aria-hidden="true"></svg>
+  <nav class="icons" id="icons" aria-label="바탕화면 아이콘"></nav>
+
+  <section class="win" id="w-prof" data-name="프로필.exe" style="left:52%;top:7%;width:40%">
+    <div class="tb"><span class="t" id="profTitle">프로필.exe</span><button class="mn" aria-label="최소화">_</button><button class="cl" aria-label="닫기">×</button></div>
+    <div class="body">
+      <div class="addr"><span>my.room/profile</span></div>
+      <div class="prof">
+        <div class="avatar"><svg class="bunny" viewBox="0 0 16 16" shape-rendering="crispEdges" role="img" aria-label="픽셀 토끼 프로필 그림"></svg></div>
+        <div class="facts"><ul id="facts"></ul><p id="intro"></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="win" id="w-sch" data-name="일정표.exe" style="left:30%;top:4%;width:25%;height:52%" hidden>
+    <div class="tb"><span class="t">일정표.exe</span><button class="mn" aria-label="최소화">_</button><button class="cl" aria-label="닫기">×</button></div>
+    <div class="body"><ul class="sch" id="sch"></ul></div>
+  </section>
+
+  <section class="win player" id="w-song" data-name="Playlist.exe" style="left:18%;top:7%;width:29%;height:82%">
+    <div class="tb"><span class="t">Playlist.exe</span><button class="mn" aria-label="최소화">_</button><button class="cl" aria-label="닫기">×</button></div>
+    <div class="body">
+      <div class="stage">
+        <div class="cover" id="cover"><div id="ytp"></div><div class="ph" id="ph"><svg class="bunny" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"></svg></div></div>
+        <div class="meta"><b id="nT">곡을 골라 주세요</b><small id="nA">아래 목록에서 누르면 재생돼요</small></div>
+      </div>
+      <div class="trkwrap"><h4>재생 목록</h4><ul class="trk" id="trk"></ul></div>
+      <p class="pmsg" id="pmsg" aria-live="polite"></p>
+      <input type="range" id="seek" min="0" max="100" step="0.1" value="0" aria-label="재생 위치">
+      <div class="ctrl">
+        <button id="pPrev" aria-label="되감기 또는 이전 곡">|◀</button>
+        <button id="pPlay" aria-label="재생">▶</button>
+        <button id="pNext" aria-label="다음 곡">▶|</button>
+        <span class="tm"><span id="tCur">0:00</span> / <span id="tDur">0:00</span></span>
+        <span class="sp"></span>
+        <div class="volw"><button id="pVol" aria-label="볼륨 조절 열기" aria-expanded="false" aria-controls="volPop"></button><div class="volpop" id="volPop" hidden><button id="pMute" aria-label="음소거"></button><input type="range" id="vol" min="0" max="100" step="1" value="80" aria-label="볼륨"><span id="volV">80</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="win" id="w-like" data-name="좋아하는 것.exe" style="left:30%;top:59%;width:25%;height:31%" hidden>
+    <div class="tb"><span class="t">좋아하는 것.exe</span><button class="mn" aria-label="최소화">_</button><button class="cl" aria-label="닫기">×</button></div>
+    <div class="body likes">
+      <h3>좋아해요</h3><div class="chips" id="likes1"></div>
+      <h3>요즘 빠진 것</h3><div class="chips" id="likes2"></div>
+    </div>
+  </section>
+
+  <section class="win memo" id="w-memo" data-name="메모장.exe" style="left:58%;top:57%;width:39%;height:33%" hidden>
+    <div class="tb"><span class="t">메모장.exe</span><button class="mn" aria-label="최소화">_</button><button class="cl" aria-label="닫기">×</button></div>
+    <div class="body">
+      <div class="menu"><span>파일</span><span>편집</span><span>보기</span></div>
+      <textarea id="memo" aria-label="메모"></textarea>
+    </div>
+  </section>
+
+  <section class="win" id="w-cal" data-name="캘린더.exe" style="left:24%;top:6%;width:44%" hidden>
+    <div class="tb"><span class="t">캘린더.exe</span><button class="mn" aria-label="최소화">_</button><button class="cl" aria-label="닫기">×</button></div>
+    <div class="body">
+      <div class="calhead"><button class="btn" id="calPrev" aria-label="이전 달">◀</button><b id="calTitle"></b><button class="btn" id="calNext" aria-label="다음 달">▶</button><button class="btn" id="calToday">오늘</button></div>
+      <div class="cal" id="cal"></div>
+    </div>
+  </section>
+
+  <div class="smenu" id="smenu" hidden>
+    <div class="sm-h"><svg class="bunny" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"></svg><span id="smName"></span></div>
+    <div class="sm-b">
+      <div class="sm-l"><div class="avatar"><svg class="bunny" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"></svg></div></div>
+      <div class="sm-r"><h4>프로그램</h4><div class="sm-list" id="smList"></div></div>
+    </div>
+  </div>
+
+  <div class="task">
+    <button class="start" id="start" aria-expanded="false" aria-controls="smenu">♥ 시작</button>
+    <div class="tasks" id="tasks"></div>
+    <span class="clock" id="clock"></span>
+  </div>
+  <p class="loadmsg" id="loadmsg">불러오는 중…</p>
+</div>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const desk = $('desk');
+const wins = [...document.querySelectorAll('.desk > .win')];
+const mobile = () => matchMedia('(max-width:760px)').matches;
+const pad = n => String(n).padStart(2, '0');
+const ymd = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const mmss = s => isFinite(s) && s >= 0 ? `${Math.floor(s / 60)}:${pad(Math.floor(s % 60))}` : '0:00';
+const today = new Date();
+const DAYS = ['일','월','화','수','목','금','토'];
+const WEEK = ['월','화','수','목','금','토','일'];
+
+/* ---------- colours used by events and day backgrounds (names match content.json) ---------- */
+const EVC = [{n:'민트', bg:'#c4f0dc', fg:'#1f4a38'}, {n:'분홍', bg:'#ffc4dc', fg:'#5b2340'}, {n:'노랑', bg:'#fff1b8', fg:'#4a3d0c'}, {n:'보라', bg:'#d7c9fb', fg:'#173250'}, {n:'하늘', bg:'#cfe0ff', fg:'#1f3460'}, {n:'살구', bg:'#ffd8c2', fg:'#5a2d14'}];
+const colorIdx = c => { if (typeof c === 'number') return EVC[c] ? c : 0; const i = EVC.findIndex(k => k.n === String(c || '').trim()); return i < 0 ? 0 : i; };
+const evStyle = c => { const k = EVC[c] || EVC[0]; return `background:${k.bg};color:${k.fg}`; };
+
+/* ---------- content: read from content.json ---------- */
+// 내용은 모두 content.json에서 읽어요. 사이트 내용을 바꾸려면 그 파일만 고치면 돼요.
+let C = {name:'', profile:[], intro:'', week:{}, events:[], dayColors:{}, songs:[], likes:[], lately:[], memo:''};
+const S = {events: [], dayBg: {}, songs: []};
+function normalize(raw) {
+  C = Object.assign(C, raw || {});
+  S.events = (Array.isArray(C.events) ? C.events : []).filter(e => e && e.date && e.text).map(e => ({d: String(e.date).trim(), t: String(e.text), c: colorIdx(e.color)}));
+  S.dayBg = {};
+  Object.entries(C.dayColors || {}).forEach(([k, v]) => S.dayBg[k.trim()] = colorIdx(v));
+  S.songs = (Array.isArray(C.songs) ? C.songs : []).map(s => typeof s === 'string' ? {link: s} : s).filter(s => s && (s.link || s.title)).map(s => ({u: String(s.link || ''), t: String(s.title || ''), a: String(s.artist || ''), dur: 0, fixT: !!s.title, fixA: !!s.artist}));
+}
+
+/* ---------- pixel bunny ---------- */
+const BUNNY = [
+"...oo......oo...","..owwo....owwo..","..owpo....opwo..","..owpo....opwo..","..owpo....opwo..",
+"..owwoooooowwo..",".owwwwwwwwwwwwo.","owwwwwwwwwwwwwwo","owwweewwwweewwwo","owwweewwwweewwwo",
+"owbbwwwoowwwbbwo","owwwwwwwwwwwwwwo",".owwwwwwwwwwwwo.","..owwwwwwwwwwo..","...oooooooooo...","................"];
+const PAL = {o:'#6b5a8e', w:'#fffafc', p:'#ffc4dc', e:'#3a2f57', b:'#ff9fc4'};
+const bunnySvg = BUNNY.map((r, y) => [...r].map((c, x) => PAL[c] ? `<rect x="${x}" y="${y}" width="1" height="1" fill="${PAL[c]}"/>` : '').join('')).join('');
+document.querySelectorAll('.bunny').forEach(s => s.innerHTML = bunnySvg);
+
+/* ---------- desktop icons ---------- */
+const ICONS = [
+  {w:'w-prof', label:'프로필', g:'#ffc4dc', d:'M3 3h10v10H3z M5 5h2v2H5z M9 5h2v2H9z M5 9h6v1H5z'},
+  {w:'w-sch', label:'일정표', g:'#c4f0dc', d:'M3 3h10v10H3z M3 3h10v3H3z M5 8h2v1H5z M9 8h2v1H9z M5 10h2v1H5z'},
+  {w:'w-cal', label:'캘린더', g:'#ffd8c2', d:'M3 4h10v9H3z M3 4h10v3H3z M5 2h1v3H5z M10 2h1v3H10z M6 9h4v1H6z M6 11h2v1H6z'},
+  {w:'w-song', label:'Playlist', g:'#d7c9fb', d:'M6 3h6v2H8v6H6z M4 10h4v3H4z'},
+  {w:'w-like', label:'좋아하는 것', g:'#fff1b8', d:'M4 5h3v1h2V5h3v3h-1v1h-1v1H9v1H7v-1H6V9H5V8H4z'},
+  {w:'w-memo', label:'메모장', g:'#cfe0ff', d:'M4 2h8v12H4z M6 5h4v1H6z M6 7h4v1H6z M6 9h3v1H6z'}
+];
+$('icons').innerHTML = ICONS.map(i => `<button class="ico" data-w="${i.w}"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path d="M2 2h12v12H2z" fill="${i.g}" stroke="#6b5a8e" stroke-width="1"/><path d="${i.d}" fill="#6b5a8e" fill-rule="evenodd" opacity=".85"/></svg>${i.label}</button>`).join('');
+
+/* ---------- scene: sky, rainbow, sun, clouds, hills ---------- */
+function drawScene() {
+  const s = $('scene'), W = s.clientWidth, H = s.clientHeight;
+  if (!W || !H) return;
+  const u = Math.max(6, Math.round(W / 160));
+  let out = '';
+  const cloud = (cx, cy, k) => [[2,6],[0,10],[1,9]].forEach(([o, n], r) => out += `<rect x="${cx + o*u*k}" y="${cy + r*u*k}" width="${n*u*k}" height="${u*k}" fill="#fff" opacity=".85"/>`);
+  const RB = ['#ff9fbd','#ffc89a','#ffe98a','#a8e8b8','#8fcdf7','#b9a8f5'];
+  const rcx = W * .5, rcy = H * .86, R0 = W * .36, bw = u * 1.5;
+  RB.forEach((col, b) => {
+    const r = R0 - b * bw - bw / 2;
+    out += `<path d="M${rcx - r} ${rcy}A${r} ${r} 0 0 1 ${rcx + r} ${rcy}" fill="none" stroke="${col}" stroke-width="${bw + .5}" opacity=".85"/>`;
+  });
+  const sx = W * .93, sy = H * .13, sr = u * 5;
+  for (let i = 0; i < 8; i++) {
+    const a = i * Math.PI / 4, d = sr + u * 2.2;
+    out += `<rect x="${sx + Math.cos(a) * d - u}" y="${sy + Math.sin(a) * d - u}" width="${u * 2}" height="${u * 2}" fill="var(--sun2)"/>`;
+  }
+  for (let yy = -sr; yy < sr; yy += u) {
+    const hw = Math.floor(Math.sqrt(sr * sr - (yy + u / 2) ** 2) / u) * u;
+    out += `<rect x="${sx - hw}" y="${sy + yy}" width="${hw * 2}" height="${u + .5}" fill="var(--sun)"/>`;
+  }
+  out += `<rect x="${sx - sr * .5}" y="${sy - sr * .55}" width="${u * 2}" height="${u}" fill="#fff" opacity=".6"/>`;
+  cloud(W*.40, H*.03, 1.2); cloud(W*.74, H*.04, .9); cloud(W*.12, H*.2, .8); cloud(W*.64, H*.5, .7);
+  let x = 0, seed = 7;
+  const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  while (x < W) { const w = u * (6 + Math.floor(rnd() * 10)), h = H * (.16 + rnd() * .12); out += `<rect x="${x}" y="${H - h}" width="${w + 1}" height="${h}" fill="var(--hill2)"/>`; x += w; }
+  x = 0;
+  while (x < W) { const w = u * (8 + Math.floor(rnd() * 12)), h = H * (.08 + rnd() * .08); out += `<rect x="${x}" y="${H - h}" width="${w + 1}" height="${h}" fill="var(--hill)"/>`; x += w; }
+  for (let i = 0; i < 14; i++) out += `<rect x="${rnd() * W}" y="${H - rnd() * H * .1 - u * 6}" width="${u}" height="${u}" fill="${i % 2 ? '#ffc4dc' : '#fff1b8'}"/>`;
+  s.innerHTML = out;
+}
+const sceneRO = new ResizeObserver(drawScene);
+sceneRO.observe($('scene'));
+
+/* ---------- render profile, schedule, likes ---------- */
+const isRest = t => /휴|쉬/.test(t);
+function renderAll() {
+  document.title = (C.name || '나') + '의 방';
+  $('profTitle').textContent = (C.name || '프로필') + '.exe';
+  $('smName').textContent = C.name || '';
+  $('facts').innerHTML = (C.profile || []).map(f => `<li>${esc(f)}</li>`).join('');
+  $('intro').textContent = C.intro || '';
+  const chips = list => (Array.isArray(list) ? list : String(list || '').split(',')).map(s => String(s).trim()).filter(Boolean).map(s => `<span>${esc(s)}</span>`).join('');
+  $('likes1').innerHTML = chips(C.likes);
+  $('likes2').innerHTML = chips(C.lately);
+  const mon = new Date(today.getFullYear(), today.getMonth(), today.getDate() - ((today.getDay() + 6) % 7));
+  $('sch').innerHTML = WEEK.map((w, i) => {
+    const d = new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + i);
+    const t = String((C.week || {})[w] || '').trim();
+    return `<li class="${ymd(d) === ymd(today) ? 'today' : ''}"><span class="d">${w}</span><span class="dt">${d.getMonth()+1}/${d.getDate()}</span>${t ? `<span class="ev${isRest(t) ? ' rest' : ''}">${esc(t)}</span>` : '<span class="no">일정 없음</span>'}</li>`;
+  }).join('');
+  renderCal();
+  renderTracks();
+}
+
+/* ---------- calendar with Korean public holidays ---------- */
+// 공휴일: 2025~2027년은 한국천문연구원 자료 기반 목록, 그 밖의 해는 양력 고정 공휴일만 표시
+const HOL_RAW = {"25-01-01":"1월 1일","25-01-27":"임시공휴일","25-01-28":"설날 전날","25-01-29":"설날","25-01-30":"설날 다음 날","25-03-01":"3ㆍ1절","25-03-03":"대체공휴일(3ㆍ1절)","25-05-05":"어린이날, 부처님 오신 날","25-05-06":"대체공휴일(부처님 오신 날)","25-06-03":"임시공휴일(대통령선거)","25-06-06":"현충일","25-08-15":"광복절","25-10-03":"개천절","25-10-05":"추석 전날","25-10-06":"추석","25-10-07":"추석 다음 날","25-10-08":"대체공휴일(추석)","25-10-09":"한글날","25-12-25":"기독탄신일","26-01-01":"1월 1일","26-02-16":"설날 전날","26-02-17":"설날","26-02-18":"설날 다음 날","26-03-01":"3ㆍ1절","26-03-02":"대체공휴일(3ㆍ1절)","26-05-01":"노동절","26-05-05":"어린이날","26-05-24":"부처님 오신 날","26-05-25":"대체공휴일(부처님 오신 날)","26-06-03":"전국동시지방선거","26-06-06":"현충일","26-07-17":"제헌절","26-08-15":"광복절","26-08-17":"대체공휴일(광복절)","26-09-24":"추석 전날","26-09-25":"추석","26-09-26":"추석 다음 날","26-10-03":"개천절","26-10-05":"대체공휴일(개천절)","26-10-09":"한글날","26-12-25":"기독탄신일","27-01-01":"1월 1일","27-02-06":"설날 전날","27-02-07":"설날","27-02-08":"설날 다음 날","27-02-09":"대체공휴일(설날)","27-03-01":"3ㆍ1절","27-05-01":"노동절","27-05-03":"대체공휴일(노동절)","27-05-05":"어린이날","27-05-13":"부처님 오신 날","27-06-06":"현충일","27-07-17":"제헌절","27-07-19":"대체공휴일(제헌절)","27-08-15":"광복절","27-08-16":"대체공휴일(광복절)","27-09-14":"추석 전날","27-09-15":"추석","27-09-16":"추석 다음 날","27-10-03":"개천절","27-10-04":"대체공휴일(개천절)","27-10-09":"한글날","27-10-11":"대체공휴일(한글날)","27-12-25":"기독탄신일","27-12-27":"대체공휴일(기독탄신일)"};
+const HOL = {};
+Object.keys(HOL_RAW).forEach(k => HOL['20' + k] = HOL_RAW[k]);
+const FIXED_HOL = {'01-01':'신정','03-01':'삼일절','05-05':'어린이날','06-06':'현충일','08-15':'광복절','10-03':'개천절','10-09':'한글날','12-25':'크리스마스'};
+const holName = k => { const y = +k.slice(0, 4); return (y >= 2025 && y <= 2027) ? HOL[k] : FIXED_HOL[k.slice(5)]; };
+const holShort = n => n.replace('1월 1일', '신정').replace('기독탄신일', '크리스마스').replace('3ㆍ1절', '삼일절').replace('부처님 오신 날', '석가탄신일').replace(/^대체공휴일.*/, '대체공휴일').replace(/^임시공휴일.*/, '임시공휴일');
+const byDay = list => { const m = {}; list.forEach(e => (m[e.d] = m[e.d] || []).push(e)); return m; };
+function monthCells(y, mo) {
+  const first = new Date(y, mo, 1);
+  const start = new Date(y, mo, 1 - first.getDay());
+  const weeks = Math.ceil((first.getDay() + new Date(y, mo + 1, 0).getDate()) / 7);
+  return Array.from({length: weeks * 7}, (_, i) => new Date(start.getFullYear(), start.getMonth(), start.getDate() + i));
+}
+let calY = today.getFullYear(), calM = today.getMonth();
+function renderCal() {
+  const ev = byDay(S.events);
+  $('calTitle').textContent = `${calY}년 ${calM + 1}월`;
+  $('cal').innerHTML = DAYS.map((d, i) => `<div class="h ${i === 0 ? 'sun' : i === 6 ? 'sat' : ''}">${d}</div>`).join('') + monthCells(calY, calM).map(d => {
+    const k = ymd(d), hol = holName(k), bgI = S.dayBg[k];
+    const bg = bgI != null && EVC[bgI] ? EVC[bgI].bg : '';
+    const cls = ['c', d.getMonth() !== calM ? 'out' : '', k === ymd(today) ? 'today' : '', d.getDay() === 0 ? 'sun' : '', d.getDay() === 6 ? 'sat' : '', hol ? 'hol' : '', bg ? 'bg' : ''].join(' ');
+    return `<div class="${cls}" style="${bg ? 'background:' + bg : ''}"><div class="top"><span class="dn">${d.getDate()}</span>${hol ? `<span class="hn" title="${esc(hol)}">${esc(holShort(hol))}</span>` : ''}</div>${(ev[k] || []).map(e => `<i style="${evStyle(e.c)}" title="${esc(e.t)}">${esc(e.t)}</i>`).join('')}</div>`;
+  }).join('');
+}
+$('calPrev').addEventListener('click', () => { calM--; if (calM < 0) { calM = 11; calY--; } renderCal(); });
+$('calNext').addEventListener('click', () => { calM++; if (calM > 11) { calM = 0; calY++; } renderCal(); });
+$('calToday').addEventListener('click', () => { calY = today.getFullYear(); calM = today.getMonth(); renderCal(); });
+
+/* ---------- music player (YouTube IFrame Player API) ---------- */
+const ytId = u => {
+  const s = String(u || '').trim();
+  const m = s.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/|v\/))([A-Za-z0-9_-]{11})/);
+  return m ? m[1] : (/^[A-Za-z0-9_-]{11}$/.test(s) ? s : '');
+};
+const songDur = sg => sg.dur ? mmss(sg.dur) : '';
+const songWin = $('w-song');
+let apiReady = false, contentReady = false, filled = false;
+const maybeFill = () => { if (apiReady && contentReady && !filled) { filled = true; fillSongInfo(); } };
+let yt = null, ytReady = false, cur = -1, muted = false, seeking = false, pending = null, ytFailed = false;
+window.onYouTubeIframeAPIReady = () => {
+  yt = new YT.Player('ytp', {
+    width: '100%', height: '100%',
+    playerVars: {playsinline: 1, rel: 0, controls: 0, disablekb: 1, iv_load_policy: 3, origin: location.origin},
+    events: {
+      onReady: () => { ytReady = true; applyVol(); if (pending) { const p = pending; pending = null; loadSong(p.i, p.play); } },
+      onStateChange: onYtState,
+      onError: e => { $('pmsg').textContent = `이 영상은 여기서 재생할 수 없어요 (유튜브 오류 ${e.data}).`; setBig(false); setPlayIcon(false); }
+    }
+  });
+  apiReady = true; maybeFill();
+};
+const ytTag = document.createElement('script');
+ytTag.src = 'https://www.youtube.com/iframe_api';
+ytTag.onerror = () => { ytFailed = true; $('pmsg').textContent = '유튜브에 연결할 수 없어요.'; };
+document.head.appendChild(ytTag);
+
+function renderTracks() {
+  $('trk').innerHTML = S.songs.length
+    ? S.songs.map((sg, i) => `<li><button class="${i === cur ? 'on' : ''}" data-i="${i}"><span>${pad(i+1)}</span><span>${esc(sg.t || '불러오는 중…')}<small>${esc(sg.a)}</small></span><span class="tm">${songDur(sg)}</span></button></li>`).join('')
+    : '<li style="padding:12px;color:var(--muted)">곡이 없어요. content.json의 songs에 유튜브 링크를 넣어 주세요.</li>';
+}
+const setBig = on => songWin.classList.toggle('big', on);
+function setPlayIcon(playing) {
+  $('pPlay').textContent = playing ? 'II' : '▶';
+  $('pPlay').setAttribute('aria-label', playing ? '멈춤' : '재생');
+}
+function resetStage() {
+  $('nT').textContent = '곡을 골라 주세요'; $('nA').textContent = '아래 목록에서 누르면 재생돼요';
+  $('ph').hidden = false;
+  $('tCur').textContent = '0:00'; $('tDur').textContent = '0:00'; $('seek').value = 0;
+  setPlayIcon(false);
+}
+function loadSong(i, play) {
+  if (!S.songs.length) return;
+  if (!ytReady) { pending = {i, play}; $('pmsg').textContent = ytFailed ? '유튜브에 연결할 수 없어요.' : '유튜브 플레이어를 준비하는 중…'; return; }
+  cur = (i + S.songs.length) % S.songs.length;
+  const sg = S.songs[cur], id = ytId(sg.u);
+  $('nT').textContent = sg.t || '제목 없음'; $('nA').textContent = sg.a;
+  $('tCur').textContent = '0:00'; $('tDur').textContent = songDur(sg) || '0:00'; $('seek').value = 0;
+  $('pmsg').textContent = '';
+  renderTracks();
+  if (!id) { $('pmsg').textContent = '이 곡에는 유튜브 링크가 없어요.'; return; }
+  $('ph').hidden = true;
+  if (play) yt.loadVideoById(id); else yt.cueVideoById(id);
+}
+function onYtState(e) {
+  const P = YT.PlayerState;
+  if (e.data === P.PLAYING) {
+    setPlayIcon(true); setBig(true);
+    const d = Math.round(yt.getDuration() || 0), sg = S.songs[cur];
+    if (sg && d && sg.dur !== d) { sg.dur = d; cacheInfo(ytId(sg.u), {dur: d}); renderTracks(); }
+  } else if (e.data === P.PAUSED) { setPlayIcon(false); setBig(false); }
+  else if (e.data === P.ENDED) { loadSong(cur + 1, true); }
+  else if (e.data === P.CUED) { setPlayIcon(false); }
+}
+const ytTick = setInterval(() => {
+  if (!ytReady || cur < 0 || typeof yt.getCurrentTime !== 'function') return;
+  const t = yt.getCurrentTime() || 0, d = yt.getDuration() || 0;
+  if (d) { $('seek').max = d; $('tDur').textContent = mmss(d); }
+  if (!seeking) { $('seek').value = t; $('tCur').textContent = mmss(t); }
+}, 400);
+const isPlaying = () => ytReady && yt.getPlayerState() === YT.PlayerState.PLAYING;
+$('trk').addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (b) loadSong(+b.dataset.i, true); });
+$('pPlay').addEventListener('click', () => {
+  if (cur < 0) { loadSong(0, true); return; }
+  if (!ytReady) return;
+  if (isPlaying()) yt.pauseVideo(); else yt.playVideo();
+});
+$('pPrev').addEventListener('click', () => {
+  if (cur >= 0 && ytReady && yt.getCurrentTime() > 3) { yt.seekTo(0, true); return; }
+  loadSong(cur < 0 ? 0 : cur - 1, isPlaying() || cur < 0);
+});
+$('pNext').addEventListener('click', () => loadSong(cur + 1, isPlaying() || cur < 0));
+$('seek').addEventListener('input', () => { seeking = true; $('tCur').textContent = mmss(+$('seek').value); });
+$('seek').addEventListener('change', () => { if (ytReady && cur >= 0) yt.seekTo(+$('seek').value, true); seeking = false; });
+
+/* volume: the icon opens a bar; the icon inside mutes */
+const VOL_KEY = 'room-volume';
+let vol = 80;
+try { const v = localStorage.getItem(VOL_KEY); if (v !== null && +v >= 0 && +v <= 100) vol = +v; } catch (e) {}
+const volIcon = level => {
+  const spk = '<path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/>';
+  if (level === 0) return `<svg viewBox="0 0 24 24" aria-hidden="true">${spk}<path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`;
+  const w1 = '<path d="M15.5 9.5a3.5 3.5 0 0 1 0 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>';
+  const w2 = level > 50 ? '<path d="M18 7a7 7 0 0 1 0 10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>' : '';
+  return `<svg viewBox="0 0 24 24" aria-hidden="true">${spk}${w1}${w2}</svg>`;
+};
+function applyVol() {
+  const eff = muted ? 0 : vol;
+  if (ytReady) { yt.setVolume(vol); if (muted || vol === 0) yt.mute(); else yt.unMute(); }
+  $('pVol').innerHTML = volIcon(eff); $('pMute').innerHTML = volIcon(eff);
+  $('pMute').setAttribute('aria-label', muted ? '소리 켜기' : '음소거');
+  $('vol').value = eff; $('volV').textContent = eff;
+}
+const setVolPop = open => { $('volPop').hidden = !open; $('pVol').setAttribute('aria-expanded', String(open)); };
+$('pVol').addEventListener('click', e => { e.stopPropagation(); setVolPop($('volPop').hidden); });
+$('pMute').addEventListener('click', e => { e.stopPropagation(); if (muted || vol === 0) { muted = false; if (vol === 0) vol = 50; } else muted = true; applyVol(); });
+$('vol').addEventListener('input', () => { vol = +$('vol').value; muted = false; applyVol(); try { localStorage.setItem(VOL_KEY, String(vol)); } catch (e) {} });
+$('volPop').addEventListener('click', e => e.stopPropagation());
+document.addEventListener('click', () => { if (!$('volPop').hidden) setVolPop(false); });
+applyVol();
+resetStage();
+
+/* ---------- song title, artist, length from the YouTube link ---------- */
+// content.json에 링크만 넣으면 제목·가수(유튜브 oEmbed)와 시간(숨긴 플레이어)을 알아서 채워요. 결과는 방문자 브라우저에 기억해 둬요.
+const INFO_KEY = 'room-song-info';
+let infoCache = {};
+try { infoCache = JSON.parse(localStorage.getItem(INFO_KEY)) || {}; } catch (e) {}
+function cacheInfo(id, patch) {
+  if (!id) return;
+  infoCache[id] = Object.assign(infoCache[id] || {}, patch);
+  try { localStorage.setItem(INFO_KEY, JSON.stringify(infoCache)); } catch (e) {}
+}
+const cleanTitle = s => s.replace(/\s*[\[(【](?:official|공식|mv|m\/v|music video|audio|lyrics?|가사|lyric video|visualizer)[^\])】]*[\])】]/gi, '').replace(/\s{2,}/g, ' ').trim().replace(/^(.+?)\s*\(\1\)$/, '$1');
+async function fetchOembed(id) {
+  const url = encodeURIComponent('https://www.youtube.com/watch?v=' + id);
+  for (const ep of [`https://www.youtube.com/oembed?format=json&url=${url}`, `https://noembed.com/embed?url=${url}`]) {
+    try { const r = await fetch(ep); if (!r.ok) continue; const j = await r.json(); if (j && j.title) return j; } catch (e) {}
+  }
+  return null;
+}
+function splitInfo(j) {
+  const title = String(j.title || '').trim(), artist = String(j.author_name || '').trim();
+  const topic = /\s*-\s*(Topic|주제)$/i;
+  if (topic.test(artist)) return {t: cleanTitle(title), a: artist.replace(topic, '')};
+  const m = title.match(/^(.+?)\s+[-–—]\s+(.+)$/);
+  if (m) return {t: cleanTitle(m[2]), a: m[1].replace(/^(\s*[\[(【][^\])】]*[\])】])+\s*/, '').trim()};
+  return {t: cleanTitle(title), a: artist.replace(/\s*(VEVO|Official|오피셜)$/i, '').trim()};
+}
+let probeChain = Promise.resolve();
+function probeDuration(id) {
+  probeChain = probeChain.then(() => new Promise(resolve => {
+    if (!window.YT || !YT.Player) { resolve(0); return; }
+    const box = document.createElement('div');
+    box.style.cssText = 'position:fixed;left:-9999px;top:0;width:200px;height:200px';
+    const inner = document.createElement('div'); box.appendChild(inner); document.body.appendChild(box);
+    let done = false, tries = 0, p = null;
+    const finish = d => { if (done) return; done = true; try { p && p.destroy(); } catch (e) {} box.remove(); resolve(d); };
+    p = new YT.Player(inner, {width: 200, height: 200, videoId: id, playerVars: {mute: 1, controls: 0, origin: location.origin}, events: {
+      onReady: () => {
+        const poll = setInterval(() => {
+          const d = Math.round(p.getDuration ? p.getDuration() : 0);
+          if (d > 0 || ++tries > 20) { clearInterval(poll); finish(d); }
+        }, 300);
+      },
+      onError: () => finish(0)
+    }});
+    setTimeout(() => finish(0), 9000);
+  }));
+  return probeChain;
+}
+async function fillSongInfo() {
+  for (const sg of S.songs) {
+    const id = ytId(sg.u); if (!id) continue;
+    const c = infoCache[id] || {};
+    if (!sg.fixT && c.t) sg.t = c.t;
+    if (!sg.fixA && c.a) sg.a = c.a;
+    if (c.dur) sg.dur = c.dur;
+  }
+  renderTracks();
+  for (const sg of S.songs) {
+    const id = ytId(sg.u); if (!id) continue;
+    if ((!sg.t || !sg.a) && !(infoCache[id] || {}).t) {
+      const j = await fetchOembed(id);
+      if (j) { const info = splitInfo(j); cacheInfo(id, info); if (!sg.fixT) sg.t = info.t; if (!sg.fixA) sg.a = info.a; renderTracks(); }
+    }
+    if (!sg.dur) { const d = await probeDuration(id); if (d) { sg.dur = d; cacheInfo(id, {dur: d}); renderTracks(); } }
+  }
+}
+
+/* ---------- memo (each visitor's own notes, kept in their browser) ---------- */
+const MEMO_KEY = 'room-memo';
+const memo = $('memo');
+memo.addEventListener('input', () => { try { localStorage.setItem(MEMO_KEY, memo.value); } catch (e) {} });
+
+/* ---------- windows ---------- */
+let z = 10;
+function front(w) {
+  w.style.zIndex = ++z;
+  wins.forEach(x => x.classList.toggle('front', x === w));
+  renderTasks();
+}
+function openWin(w) {
+  w.classList.remove('min'); w.hidden = false; front(w);
+  if (mobile()) w.scrollIntoView({behavior:'smooth', block:'start'});
+}
+function closeWin(w) {
+  w.hidden = true; w.classList.remove('min', 'front');
+  if (w.id === 'w-song' && ytReady) yt.pauseVideo();
+  renderTasks();
+}
+wins.forEach(w => {
+  w.addEventListener('pointerdown', () => front(w));
+  w.querySelector('.mn').addEventListener('click', e => { e.stopPropagation(); w.classList.add('min'); renderTasks(); });
+  w.querySelector('.cl').addEventListener('click', e => { e.stopPropagation(); closeWin(w); });
+  const tb = w.querySelector('.tb');
+  tb.addEventListener('pointerdown', e => {
+    if (mobile() || e.target.closest('button')) return;
+    const r = w.getBoundingClientRect(), d = desk.getBoundingClientRect();
+    const ox = e.clientX - r.left, oy = e.clientY - r.top;
+    tb.setPointerCapture(e.pointerId);
+    const move = ev => {
+      const x = Math.min(Math.max(ev.clientX - ox - d.left, -r.width + 80), d.width - 80);
+      const y = Math.min(Math.max(ev.clientY - oy - d.top, 0), d.height - 80);
+      w.style.left = x / d.width * 100 + '%';
+      w.style.top = y / d.height * 100 + '%';
+    };
+    const up = () => { tb.removeEventListener('pointermove', move); tb.removeEventListener('pointerup', up); tb.removeEventListener('pointercancel', up); };
+    tb.addEventListener('pointermove', move);
+    tb.addEventListener('pointerup', up);
+    tb.addEventListener('pointercancel', up);
+  });
+});
+function renderTasks() {
+  $('tasks').innerHTML = wins.filter(w => !w.hidden).map(w => `<button data-w="${w.id}" class="${w.classList.contains('min') ? 'min' : ''}">${esc(w.dataset.name)}</button>`).join('');
+  $('smList').innerHTML = wins.map(w => `<button data-w="${w.id}">${esc(w.dataset.name)}</button>`).join('');
+}
+$('tasks').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const w = $(b.dataset.w);
+  if (w.classList.contains('min')) openWin(w);
+  else if (w.classList.contains('front')) { w.classList.add('min'); renderTasks(); }
+  else front(w);
+});
+$('icons').addEventListener('click', e => { const b = e.target.closest('button'); if (b) openWin($(b.dataset.w)); });
+
+/* ---------- start menu ---------- */
+const smenu = $('smenu');
+const setMenu = open => { smenu.hidden = !open; $('start').setAttribute('aria-expanded', String(open)); };
+$('start').addEventListener('click', e => { e.stopPropagation(); setMenu(smenu.hidden); });
+smenu.addEventListener('click', e => { const b = e.target.closest('button[data-w]'); if (b) { openWin($(b.dataset.w)); setMenu(false); } });
+document.addEventListener('click', e => { if (!smenu.hidden && !e.target.closest('#smenu')) setMenu(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+
+/* ---------- clock ---------- */
+function tick() {
+  const n = new Date(), h = n.getHours();
+  $('clock').textContent = `${h < 12 ? '오전' : '오후'} ${h % 12 || 12}:${pad(n.getMinutes())}`;
+}
+tick();
+const clockTimer = setInterval(tick, 20000);
+
+/* ---------- start: load content.json ---------- */
+front($('w-prof'));
+fetch('content.json', {cache: 'no-cache'})
+  .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .then(data => {
+    normalize(data);
+    let m = null;
+    try { m = localStorage.getItem(MEMO_KEY); } catch (e) {}
+    memo.value = m !== null ? m : (C.memo || '');
+    renderAll();
+    contentReady = true; maybeFill();
+    $('loadmsg').remove();
+  })
+  .catch(() => {
+    $('loadmsg').textContent = 'content.json을 읽지 못했어요. 파일이 index.html과 같은 곳에 있는지, JSON 형식(쉼표, 따옴표)이 맞는지 확인해 주세요.';
+    renderAll();
+  });
+}
+</script>
+</body>
+</html>
